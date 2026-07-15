@@ -1,6 +1,6 @@
 // Minimal offline cache for Hotaru. Bump CACHE to invalidate old assets.
-const CACHE = 'hotaru-v2'
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg']
+const CACHE = 'hotaru-v3'
+const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res
         })
-        .catch(() => cached || caches.match('/index.html'))
+        .catch(() => cached || caches.match('./index.html'))
       return cached || network
     }),
   )
