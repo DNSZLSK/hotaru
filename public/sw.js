@@ -1,5 +1,11 @@
-// Minimal offline cache for Hotaru. Bump CACHE to invalidate old assets.
-const CACHE = 'hotaru-v3'
+// Offline cache for Hotaru.
+// - Page navigations (HTML) are NETWORK-FIRST: a fresh deploy shows immediately
+//   when online, and the cache is only the offline fallback. This is what makes
+//   updates land without waiting a visit — no manual version bump per deploy.
+// - Everything else (hashed JS/CSS, audio, images) is CACHE-FIRST: those URLs are
+//   immutable (filename carries the build hash), so serving from cache is safe.
+// Bumping CACHE purges every old cache for already-installed clients on update.
+const CACHE = 'hotaru-v4'
 const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg']
 
 self.addEventListener('install', (event) => {
@@ -22,12 +28,27 @@ self.addEventListener('activate', (event) => {
   )
 })
 
-// Cache-first with background refresh; falls back to the app shell offline.
 self.addEventListener('fetch', (event) => {
   const req = event.request
   if (req.method !== 'GET') return
   if (new URL(req.url).origin !== self.location.origin) return
 
+  // Network-first for the HTML entry: newest deploy wins when online, cache is
+  // the offline fallback.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone()
+          caches.open(CACHE).then((c) => c.put('./index.html', copy))
+          return res
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match('./index.html'))),
+    )
+    return
+  }
+
+  // Cache-first with background refresh for hashed assets and media.
   event.respondWith(
     caches.match(req).then((cached) => {
       const network = fetch(req)
@@ -38,7 +59,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res
         })
-        .catch(() => cached || caches.match('./index.html'))
+        .catch(() => cached)
       return cached || network
     }),
   )

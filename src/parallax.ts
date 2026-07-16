@@ -32,18 +32,12 @@ function onPointer(e: PointerEvent) {
   ensureLoop()
 }
 
-function onOrient(e: DeviceOrientationEvent) {
-  const gx = (e.gamma ?? 0) / 30 // left-right tilt
-  const gy = ((e.beta ?? 0) - 45) / 30 // front-back, centered on a natural hold
-  targetX = Math.max(-1, Math.min(1, gx))
-  targetY = Math.max(-1, Math.min(1, gy))
-  ensureLoop()
-}
-
 export function installParallax() {
   if (installed) return
   installed = true
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  // Follow a real pointer only. Touch devices stay perfectly still — the tilt
+  // parallax made the menu drift under the thumb (and needs a prompt on iOS).
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
   window.addEventListener('pointermove', onPointer, { passive: true })
-  window.addEventListener('deviceorientation', onOrient, { passive: true })
 }

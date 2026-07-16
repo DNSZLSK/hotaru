@@ -73,7 +73,7 @@ export function Scene() {
     const g = context
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 560 ? 1.5 : 2)
     const rand = (a: number, b: number) => a + Math.random() * (b - a)
     const small = window.innerWidth < 560
 
@@ -127,7 +127,7 @@ export function Scene() {
 
     function initMotes() {
       motes.length = 0
-      const count = small ? 110 : 210
+      const count = small ? 75 : 210
       for (let i = 0; i < count; i++) {
         const m = {} as Mote
         m.adv = i < 3 // 3 daredevils allowed above the horizon
@@ -138,7 +138,7 @@ export function Scene() {
 
     function initStars() {
       stars.length = 0
-      const count = small ? 110 : 150
+      const count = small ? 85 : 150
       for (let i = 0; i < count; i++) {
         stars.push({
           x: rand(-20, w + 20),
@@ -160,7 +160,7 @@ export function Scene() {
       // is never empty), just a bit thicker at the two edges. Every blade rolls
       // its OWN length from a short-biased-but-long-tailed curve, so heights vary
       // a lot; the ceiling rises toward the edges (centre up to ~25% h, edges ~57%).
-      const count = small ? 380 : 760
+      const count = small ? 260 : 760
       for (let i = 0; i < count; i++) {
         const roll = Math.random()
         let x: number

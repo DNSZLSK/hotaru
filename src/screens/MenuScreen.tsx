@@ -18,7 +18,9 @@ export function MenuScreen({ onPlay, onLevels, onHowto, onSettings, onEndless }:
   // so the flicker matches the sound exactly. Random flicker until the bake lands.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    primeSign()
+    // Skip the Web Audio decode on touch devices — a heavy one-off on mobile
+    // CPUs that can also glitch HTML audio; they get the light random flicker.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) primeSign()
     const set = (v: string) => {
       const el = titleRef.current
       if (el) el.style.opacity = v
