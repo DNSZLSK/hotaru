@@ -95,7 +95,16 @@ body {
   background-size: 170px 170px;
 }
 
-/* ---------- Ambient fireflies (transform/opacity only — no animated blur) ---------- */
+/* ---------- Night pond scene (single canvas: sky, moon, water, reeds, swarm) ---------- */
+.night-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* ---------- Ambient fireflies (legacy — superseded by .night-scene) ---------- */
 .fireflies {
   position: fixed;
   inset: 0;

@@ -5,7 +5,7 @@ import { Stars } from '../components/Stars'
 import { Equalizer } from '../components/Equalizer'
 import { useHotaru, type GameTarget } from '../hooks/useHotaru'
 import { starsFor } from '../game/progress'
-import { playTap, playWin } from '../audio/sfx'
+import { playSwitchOn, playSwitchOff, playWin } from '../audio/sfx'
 
 const WIN_ADVANCE_MS = 2200
 
@@ -46,7 +46,9 @@ export function GameScreen({ target, title, onExit, onContinue, onResult }: Game
 
   const handleTap = (r: number, c: number) => {
     if (game.won) return
-    playTap()
+    // the tapped cell flips: play the switch that matches its new state
+    if (game.grid[r][c] === 0) playSwitchOn()
+    else playSwitchOff()
     game.tap(r, c)
   }
 
@@ -56,7 +58,14 @@ export function GameScreen({ target, title, onExit, onContinue, onResult }: Game
   return (
     <div className="screen game-screen">
       <div className="game-top">
-        <button className="icon-btn" onClick={onExit} aria-label="Retour au menu">
+        <button
+          className="icon-btn"
+          onClick={() => {
+            playSwitchOff()
+            onExit()
+          }}
+          aria-label="Retour au menu"
+        >
           ←
         </button>
         <span className="game-title">{title}</span>

@@ -1,3 +1,5 @@
+import { playSwitchOff } from '../audio/sfx'
+
 type VolKey = 'volAmbient' | 'volMusic' | 'volSfx'
 
 interface SliderProps {
@@ -54,7 +56,13 @@ export function SettingsScreen({
         <Slider label="Effets" value={volSfx} onChange={(v) => onChange('volSfx', v)} />
       </div>
 
-      <button className="btn" onClick={onBack}>
+      <button
+        className="btn"
+        onClick={() => {
+          playSwitchOff()
+          onBack()
+        }}
+      >
         Retour
       </button>
     </div>

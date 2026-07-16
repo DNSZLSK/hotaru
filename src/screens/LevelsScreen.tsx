@@ -1,6 +1,7 @@
 import { LEVELS } from '../game/levels'
 import type { Progress } from '../game/progress'
 import { Stars } from '../components/Stars'
+import { playSwitchOff } from '../audio/sfx'
 
 interface LevelsScreenProps {
   progress: Progress
@@ -35,7 +36,13 @@ export function LevelsScreen({ progress, onPick, onBack }: LevelsScreenProps) {
         })}
       </div>
 
-      <button className="btn" onClick={onBack}>
+      <button
+        className="btn"
+        onClick={() => {
+          playSwitchOff()
+          onBack()
+        }}
+      >
         ← Menu
       </button>
     </div>

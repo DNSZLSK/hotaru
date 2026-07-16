@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Grid } from '../game/types'
 import { emptyGrid, isSolved, toggle } from '../game/grid'
 import { Board } from '../components/Board'
-import { playTap, playWin } from '../audio/sfx'
+import { playSwitchOn, playSwitchOff, playWin } from '../audio/sfx'
 
 const SIZE = 3
 const CENTER: [number, number] = [1, 1]
@@ -25,7 +25,8 @@ export function HowToScreen({ onDone, onBack }: HowToScreenProps) {
 
   const tap = (r: number, c: number) => {
     if (done) return
-    playTap()
+    if (grid[r][c] === 0) playSwitchOn()
+    else playSwitchOff()
     const next = toggle(grid, r, c)
     setGrid(next)
     if (step === 0) {
@@ -54,7 +55,13 @@ export function HowToScreen({ onDone, onBack }: HowToScreenProps) {
             Jouer →
           </button>
         ) : (
-          <button className="btn" onClick={onBack}>
+          <button
+            className="btn"
+            onClick={() => {
+              playSwitchOff()
+              onBack()
+            }}
+          >
             Retour
           </button>
         )}

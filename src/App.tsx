@@ -6,7 +6,7 @@ import type { GameTarget } from './hooks/useHotaru'
 import { installUnlock, setMusicActive, setVolumes } from './audio/music'
 import { setSfxVolume } from './audio/sfx'
 import { installParallax } from './parallax'
-import { Fireflies } from './components/Fireflies'
+import { Scene } from './components/Scene'
 import { MenuScreen } from './screens/MenuScreen'
 import { LevelsScreen } from './screens/LevelsScreen'
 import { HowToScreen } from './screens/HowToScreen'
@@ -80,7 +80,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Fireflies />
+      <Scene />
 
       {screen === 'menu' && (
         <MenuScreen
